@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Cards</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        #app {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .pricing {
+            width: 300px;
+            background-color: #fff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            text-align: left;
+            border-radius: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .pricing:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .price {
+            font-size: 32px;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .features {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 25px;
+        }
+
+        .features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            color: #666;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .features li:last-child {
+            border-bottom: none;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #5568d3;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+        /**
+         * Crée une carte de tarification réutilisable
+         * @param {string} title - Le titre du plan
+         * @param {string} price - Le prix du plan
+         * @param {string[]} features - Tableau des fonctionnalités
+         * @returns {HTMLElement} - L'élément DOM de la carte
+         */
+        function createPricingCard(title, price, features) {
+            // Créer le conteneur principal
+            const card = document.createElement('div');
+            card.className = 'pricing';
+
+            // Créer le titre
+            const titleElement = document.createElement('h2');
+            titleElement.className = 'title';
+            titleElement.textContent = title;
+
+            // Créer le prix
+            const priceElement = document.createElement('p');
+            priceElement.className = 'price';
+            priceElement.textContent = price;
+
+            // Créer la liste des fonctionnalités
+            const featuresList = document.createElement('ul');
+            featuresList.className = 'features';
+
+            // Ajouter chaque fonctionnalité
+            features.forEach(feature => {
+                const featureItem = document.createElement('li');
+                featureItem.textContent = feature;
+                featuresList.appendChild(featureItem);
+            });
+
+            // Créer le bouton
+            const button = document.createElement('button');
+            button.className = 'btn';
+            button.textContent = 'Start Trial';
+
+            // Assembler tous les éléments
+            card.appendChild(titleElement);
+            card.appendChild(priceElement);
+            card.appendChild(featuresList);
+            card.appendChild(button);
+
+            return card;
+        }
+
+        // Exemple d'utilisation : créer deux plans
+        const app = document.getElementById('app');
+
+        // Plan Basic
+        const basicCard = createPricingCard(
+            'Basic Plan',
+            '$9.99 /month',
+            [
+                '1 GB Storage',
+                'Basic Support',
+                'All Core Features'
+            ]
+        );
+
+        // Plan Pro
+        const proCard = createPricingCard(
+            'Pro Plan',
+            '$19.99 /month',
+            [
+                '10 GB Storage',
+                'Priority Support',
+                'All Core Features',
+                'Advanced Analytics',
+                'API Access'
+            ]
+        );
+
+        // Ajouter les cartes au conteneur
+        app.appendChild(basicCard);
+        app.appendChild(proCard);
+    </script>
+</body>
+</html>
